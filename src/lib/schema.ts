@@ -14,6 +14,7 @@ export const SITE = 'https://theferry.cafe';
 export const restaurantSchema = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
+  '@id': `${SITE}/#restaurant`,
   name: 'The Ferry Cafe',
   description:
     'Iconic 1950s-themed seaside café at Felixstowe Ferry, famous for hand-battered fish & chips. Also serving cooked breakfasts, brunch, large artisan baker\'s rolls, homemade cakes and barista coffee with views over the River Deben estuary. Est. 1953.',
@@ -56,8 +57,13 @@ export const restaurantSchema = {
     { '@type': 'LocationFeatureSpecification', name: 'Good for Children', value: true },
   ],
   menu: `${SITE}/menu/`,
+  hasMenu: `${SITE}/menu/`,
   acceptsReservations: false,
-  sameAs: ['https://www.facebook.com/p/The-Ferry-Cafe-100048562395567/'],
+  sameAs: [
+    'https://www.facebook.com/p/The-Ferry-Cafe-100048562395567/',
+    'https://www.tripadvisor.co.uk/Restaurant_Review-g503747-d4047876-Reviews-The_Ferry_Cafe-Felixstowe_Suffolk_East_Anglia_England.html',
+    'https://www.google.com/maps/place/?q=place_id:ChIJIeBvYUN42UcRWsRJ8xkySJE',
+  ],
   foundingDate: '1953',
   image: `${SITE}/og-image.jpg`,
   aggregateRating: {

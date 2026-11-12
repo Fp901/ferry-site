@@ -1,0 +1,9 @@
+# Make the slashless -> trailing-slash redirect permanent (301). Without these,
+# Cloudflare's default html_handling answers with a temporary 307, which Google
+# treats as a weak canonical signal (GSC showed /menu and /menu/ as separate URLs).
+/menu /menu/ 301
+/about /about/ 301
+/contact /contact/ 301
+/breakfast /breakfast/ 301
+/fish-and-chips /fish-and-chips/ 301
+/felixstowe-ferry /felixstowe-ferry/ 301

@@ -18,6 +18,8 @@ interface Props {
   ogType?: string;
   /** Page-specific JSON-LD schema objects to inject into <head> */
   schemas?: object[];
+  /** Set true to keep a page out of search results (e.g. the 404 page) */
+  noindex?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   ogImageAlt = 'Fish & chips at The Ferry Cafe, Felixstowe Ferry, serving breakfast and brunch since 1953',
   ogType = 'website',
   schemas = [],
+  noindex = false,
 } = Astro.props;
 
 // Always use a trailing slash so canonical == sitemap == served URL.
@@ -47,7 +50,7 @@ const allSchemas = [restaurantSchema, ...schemas];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
     <!-- Geo signals -->
     <meta name="geo.region"    content="GB-SFK" />

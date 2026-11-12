@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Page Not Found | The Ferry Cafe, Felixstowe Ferry"
+  description="That page can't be found. Head to The Ferry Cafe menu, opening times or our guide to Felixstowe Ferry."
+  canonical="/404"
+  noindex
+>
+  <main id="main-content" class="flex-grow">
+    <section class="container mx-auto px-4 py-20 max-w-2xl text-center">
+      <p class="text-sm font-bold text-brand-navy uppercase tracking-widest mb-3">Page not found</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mb-4">That one's slipped the net</h1>
+      <p class="text-gray-600 leading-relaxed mb-8">
+        The page you were looking for has moved or no longer exists. Here's where most people are heading:
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/menu/" class="px-6 py-2.5 bg-accent hover:bg-red-600 text-white font-bold rounded-full shadow transition-colors text-sm">Menu</a>
+        <a href="/fish-and-chips/" class="px-6 py-2.5 bg-brand-navy hover:bg-[#243f52] text-white font-bold rounded-full shadow transition-colors text-sm">Fish &amp; Chips</a>
+        <a href="/breakfast/" class="px-6 py-2.5 bg-brand-navy hover:bg-[#243f52] text-white font-bold rounded-full shadow transition-colors text-sm">Breakfast</a>
+        <a href="/contact/" class="px-6 py-2.5 border-2 border-primary text-primary hover:bg-sky-50 font-bold rounded-full transition-colors text-sm">Opening Times &amp; Find Us</a>
+        <a href="/felixstowe-ferry/" class="px-6 py-2.5 border-2 border-primary text-primary hover:bg-sky-50 font-bold rounded-full transition-colors text-sm">Felixstowe Ferry Guide</a>
+        <a href="/" class="px-6 py-2.5 border-2 border-primary text-primary hover:bg-sky-50 font-bold rounded-full transition-colors text-sm">Home</a>
+      </div>
+    </section>
+  </main>
+</Layout>

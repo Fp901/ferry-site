@@ -35,9 +35,12 @@
 
 ## Pages
 
-- [Menu](https://theferry.cafe/menu): Full food and drinks menu.
-- [About](https://theferry.cafe/about): History of the café since 1953 and its 1950s character.
-- [Contact / Find Us](https://theferry.cafe/contact): Address, map, opening hours and directions.
+- [Menu](https://theferry.cafe/menu/): Full food and drinks menu.
+- [Fish & Chips](https://theferry.cafe/fish-and-chips/): Fish and chips and seafood, eat in or takeaway.
+- [Breakfast](https://theferry.cafe/breakfast/): Cooked breakfasts and breakfast rolls, served until midday.
+- [Felixstowe Ferry guide](https://theferry.cafe/felixstowe-ferry/): Parking, places to eat, the foot ferry to Bawdsey and things to do.
+- [About](https://theferry.cafe/about/): History of the café since 1953 and its 1950s character.
+- [Contact / Find Us](https://theferry.cafe/contact/): Address, map, opening hours and directions.
 
 ## Elsewhere
 
