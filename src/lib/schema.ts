@@ -28,7 +28,12 @@ export const SEASONAL_HOURS = {
     { date: '2026-12-26', day: 'Saturday' },
   ],
   heading: 'December, Christmas & New Year opening hours',
-  text: 'Closed 9–10 December and 16–18 December. Then open every day 10am–3pm from Saturday 19 December to Sunday 3 January, except Christmas Day and Boxing Day (25 & 26 December).',
+  // Shown as separate lines in the pop-up (src/components/SeasonalNotice.astro).
+  lines: [
+    { label: 'Closed', when: '9–10 December and 16–18 December' },
+    { label: 'Open every day, 10am–3pm', when: 'Saturday 19 December to Sunday 3 January' },
+    { label: 'Closed', when: 'Christmas Day and Boxing Day (25 & 26 December)' },
+  ],
 };
 
 /** True while the seasonal hours are current or upcoming (evaluated at build time). */

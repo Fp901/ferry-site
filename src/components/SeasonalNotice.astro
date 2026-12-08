@@ -2,10 +2,54 @@
 import { SEASONAL_HOURS, seasonalHoursActive } from '../lib/schema';
 ---
 {seasonalHoursActive && (
-  <aside class="bg-amber-50 border-b border-amber-200 text-amber-900" aria-label={SEASONAL_HOURS.heading}>
-    <div class="container mx-auto px-4 py-2.5 text-center text-sm">
-      <strong class="font-bold">🎄 {SEASONAL_HOURS.heading}:</strong>
-      {' '}{SEASONAL_HOURS.text}
+  <dialog
+    id="seasonal-hours"
+    aria-labelledby="seasonal-hours-heading"
+    class="w-[calc(100%-2rem)] max-w-md rounded-2xl p-0 shadow-2xl backdrop:bg-black/60"
+  >
+    <div class="p-6 sm:p-7 text-center">
+      <div class="text-4xl mb-2" aria-hidden="true">🎄</div>
+      <h2 id="seasonal-hours-heading" class="text-xl sm:text-2xl font-extrabold text-brand-navy mb-4">
+        {SEASONAL_HOURS.heading}
+      </h2>
+      <ul class="space-y-3 text-left mb-6">
+        {SEASONAL_HOURS.lines.map(line => (
+          <li class="bg-sky-50 rounded-xl px-4 py-3">
+            <p class="font-bold text-brand-navy text-sm">{line.label}</p>
+            <p class="text-gray-700 text-sm">{line.when}</p>
+          </li>
+        ))}
+      </ul>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="w-full px-6 py-3 bg-accent hover:bg-red-600 text-white font-bold rounded-full shadow transition-colors"
+          autofocus
+        >
+          Got it
+        </button>
+      </form>
+      <p class="text-xs text-gray-500 mt-3">
+        Questions? Call <a href="tel:+441394276305" class="underline">01394 276305</a>
+      </p>
     </div>
-  </aside>
+  </dialog>
 )}
+
+<script>
+  // Show the holiday-hours pop-up once per visit (per browser tab session).
+  const dialog = document.getElementById('seasonal-hours') as HTMLDialogElement | null;
+  const KEY = 'seasonal-hours-seen';
+  if (dialog && typeof dialog.showModal === 'function') {
+    let seen = false;
+    try { seen = sessionStorage.getItem(KEY) === '1'; } catch {}
+    if (!seen) {
+      dialog.showModal();
+      try { sessionStorage.setItem(KEY, '1'); } catch {}
+    }
+    // Close when tapping the dark backdrop outside the box.
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
