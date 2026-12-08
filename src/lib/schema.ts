@@ -15,12 +15,20 @@ export const SEASONAL_HOURS = {
   to: '2027-01-03',
   opens: '10:00',
   closes: '15:00',
+  // Every closed date, including the pre-Christmas closures (kept in step
+  // with the Google Business Profile special hours).
   closed: [
+    { date: '2026-12-08', day: 'Tuesday' },
+    { date: '2026-12-09', day: 'Wednesday' },
+    { date: '2026-12-10', day: 'Thursday' },
+    { date: '2026-12-16', day: 'Wednesday' },
+    { date: '2026-12-17', day: 'Thursday' },
+    { date: '2026-12-18', day: 'Friday' },
     { date: '2026-12-25', day: 'Friday' },
     { date: '2026-12-26', day: 'Saturday' },
   ],
-  heading: 'Christmas & New Year opening hours',
-  text: 'Open every day 10am–3pm from Saturday 19 December to Sunday 3 January. Closed Christmas Day and Boxing Day (25 & 26 December).',
+  heading: 'December, Christmas & New Year opening hours',
+  text: 'Closed 9–10 December and 16–18 December. Then open every day 10am–3pm from Saturday 19 December to Sunday 3 January, except Christmas Day and Boxing Day (25 & 26 December).',
 };
 
 /** True while the seasonal hours are current or upcoming (evaluated at build time). */
