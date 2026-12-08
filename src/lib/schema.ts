@@ -5,6 +5,54 @@
 export const SITE = 'https://theferry.cafe';
 
 /**
+ * Temporary holiday opening hours. Drives both the site-wide notice
+ * (src/components/SeasonalNotice.astro) and the schema entries below.
+ * Both disappear automatically from any build made after `to`, so a
+ * rebuild + deploy after the end date removes them. Update for next year.
+ */
+export const SEASONAL_HOURS = {
+  from: '2026-12-19',
+  to: '2027-01-03',
+  opens: '10:00',
+  closes: '15:00',
+  closed: [
+    { date: '2026-12-25', day: 'Friday' },
+    { date: '2026-12-26', day: 'Saturday' },
+  ],
+  heading: 'Christmas & New Year opening hours',
+  text: 'Open every day 10am–3pm from Saturday 19 December to Sunday 3 January. Closed Christmas Day and Boxing Day (25 & 26 December).',
+};
+
+/** True while the seasonal hours are current or upcoming (evaluated at build time). */
+export const seasonalHoursActive =
+  new Date() <= new Date(`${SEASONAL_HOURS.to}T23:59:59Z`);
+
+const ALL_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// Holiday hours in Google's documented pattern: a validFrom/validThrough range,
+// plus single-day entries with opens = closes = 00:00 to mark closed days.
+const seasonalHoursSchema = seasonalHoursActive
+  ? [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ALL_DAYS,
+        opens: SEASONAL_HOURS.opens,
+        closes: SEASONAL_HOURS.closes,
+        validFrom: SEASONAL_HOURS.from,
+        validThrough: SEASONAL_HOURS.to,
+      },
+      ...SEASONAL_HOURS.closed.map(c => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: c.day,
+        opens: '00:00',
+        closes: '00:00',
+        validFrom: c.date,
+        validThrough: c.date,
+      })),
+    ]
+  : [];
+
+/**
  * Restaurant / LocalBusiness schema rendered site-wide.
  *
  * aggregateRating uses Google as the single source. Re-confirm the live count on
@@ -44,6 +92,7 @@ export const restaurantSchema = {
       opens: '10:00',
       closes: '15:00',
     },
+    ...seasonalHoursSchema,
   ],
   servesCuisine: ['Fish and Chips', 'Seafood', 'British', 'Breakfast'],
   priceRange: '££',

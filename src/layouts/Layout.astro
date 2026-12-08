@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SeasonalNotice from '../components/SeasonalNotice.astro';
 import { SITE, restaurantSchema } from '../lib/schema';
 
 interface Props {
@@ -97,6 +98,7 @@ const allSchemas = [restaurantSchema, ...schemas];
 
   <body class="flex flex-col min-h-screen font-sans bg-white text-gray-800">
     <Header />
+    <SeasonalNotice />
     <slot />
     <!-- Mobile sticky bar spacer (pages that render the bar add this themselves) -->
     <Footer />
